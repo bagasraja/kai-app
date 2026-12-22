@@ -1,0 +1,910 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0d2149" />
+  <title>Access by KAI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="workspace">
+    <main class="app-shell">
+      <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+      <!-- Reusable Bottom Sheet -->
+      <div id="sheet-backdrop" class="sheet-backdrop hidden" aria-hidden="true"></div>
+      <div id="bottom-sheet" class="bottom-sheet hidden" role="dialog" aria-modal="true" aria-labelledby="sheet-title">
+        <div class="sheet-handle" aria-hidden="true"></div>
+        <div class="sheet-head">
+          <h3 id="sheet-title">Informasi</h3>
+          <button id="sheet-close" type="button" class="icon-btn subtle" aria-label="Tutup"></button>
+        </div>
+        <div id="sheet-body" class="sheet-body"></div>
+      </div>
+
+      <div id="screen-viewport" class="screen-viewport">
+        <!-- 1. Splash Screen -->
+        <section id="view-splash" class="screen splash-screen">
+          <svg class="splash-lines" viewBox="0 0 400 840" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <path d="M-40 650 C120 580, 260 430, 440 230" stroke="rgba(255,255,255,0.08)" stroke-width="1.5" fill="none"/>
+            <path d="M-40 692 C140 618, 290 462, 440 292" stroke="rgba(232,93,4,0.28)" stroke-width="1.5" fill="none"/>
+            <path d="M-40 210 C110 140, 270 96, 440 36" stroke="rgba(255,255,255,0.06)" stroke-width="1" fill="none"/>
+            <circle cx="345" cy="145" r="145" stroke="rgba(255,255,255,0.04)" stroke-width="1" fill="none"/>
+          </svg>
+          <div class="splash-center">
+            <div class="splash-mark" aria-hidden="true">
+              <svg viewBox="0 0 48 48" width="44" height="44" fill="none">
+                <path d="M6 34L20 12H31L17 34H6Z" fill="#e85d04"/>
+                <path d="M22 34L33 16H42L31 34H22Z" fill="#ffffff"/>
+              </svg>
+            </div>
+            <h1 class="splash-wordmark">Access</h1>
+            <p class="splash-by">by KAI</p>
+          </div>
+          <div class="splash-loader" aria-hidden="true">
+            <span class="splash-loader-fill"></span>
+          </div>
+        </section>
+
+        <!-- 2. Onboarding -->
+        <section id="view-onboarding" class="screen onboard-screen hidden">
+          <div class="onboard-top">
+            <div class="inline-brand">
+              <svg viewBox="0 0 28 28" width="22" height="22" fill="none" aria-hidden="true">
+                <path d="M3 20L11 7H17.5L9.5 20H3Z" fill="#e85d04"/>
+                <path d="M12.5 20L19 9.5H24.5L18 20H12.5Z" fill="#0d2149"/>
+              </svg>
+              <span>Access by KAI</span>
+            </div>
+            <button id="btn-skip-onboard" type="button" class="text-btn">Lewati</button>
+          </div>
+
+          <div class="onboard-viewport">
+            <div id="onboard-track" class="onboard-track">
+              <article class="onboard-slide">
+                <div class="onboard-art">
+                  <svg viewBox="0 0 320 220" width="100%" height="220" fill="none" aria-hidden="true">
+                    <rect x="14" y="16" width="292" height="188" rx="24" fill="#eef3fc"/>
+                    <circle cx="256" cy="54" r="22" fill="#dbeafe"/>
+                    <path d="M28 168H292" stroke="#cbd5e1" stroke-width="2" stroke-linecap="round"/>
+                    <path d="M56 178H264" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="6 6" stroke-linecap="round"/>
+                    <rect x="42" y="66" width="194" height="78" rx="20" fill="#0d2149"/>
+                    <path d="M210 66H236C260 66 278 96 278 120C278 133 268 144 254 144H210V66Z" fill="#1a4ba0"/>
+                    <path d="M214 100H272C276 107 278 113 278 120H214V100Z" fill="#e85d04"/>
+                    <rect x="62" y="86" width="38" height="22" rx="6" fill="#dbeafe"/>
+                    <rect x="110" y="86" width="38" height="22" rx="6" fill="#dbeafe"/>
+                    <rect x="158" y="86" width="38" height="22" rx="6" fill="#dbeafe"/>
+                    <path d="M220 78H245C254 78 263 88 266 98H220V78Z" fill="#93c5fd"/>
+                    <rect x="50" y="126" width="180" height="5" rx="2.5" fill="#e85d04"/>
+                    <circle cx="90" cy="148" r="10" fill="#1e293b"/>
+                    <circle cx="90" cy="148" r="4" fill="#cbd5e1"/>
+                    <circle cx="194" cy="148" r="10" fill="#1e293b"/>
+                    <circle cx="194" cy="148" r="4" fill="#cbd5e1"/>
+                    <path d="M22 92H50M14 106H44" stroke="#93c5fd" stroke-width="3" stroke-linecap="round"/>
+                  </svg>
+                </div>
+                <h2>Pesan tiket kereta kini lebih mudah</h2>
+                <p>Jelajahi jadwal kereta antar kota maupun lokal dengan harga transparan dan proses pemesanan yang cepat.</p>
+              </article>
+
+              <article class="onboard-slide">
+                <div class="onboard-art">
+                  <svg viewBox="0 0 320 220" width="100%" height="220" fill="none" aria-hidden="true">
+                    <rect x="14" y="16" width="292" height="188" rx="24" fill="#eef3fc"/>
+                    <rect x="70" y="38" width="180" height="144" rx="20" fill="#ffffff" stroke="#d5deec" stroke-width="1.5"/>
+                    <rect x="92" y="64" width="36" height="40" rx="8" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.5"/>
+                    <rect x="142" y="64" width="36" height="40" rx="8" fill="#e85d04"/>
+                    <rect x="192" y="64" width="36" height="40" rx="8" fill="#cbd5e1"/>
+                    <rect x="92" y="118" width="36" height="40" rx="8" fill="#cbd5e1"/>
+                    <rect x="142" y="118" width="36" height="40" rx="8" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.5"/>
+                    <rect x="192" y="118" width="36" height="40" rx="8" fill="#0d2149"/>
+                    <path d="M153 84L158 89L168 78" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M203 138L208 143L218 132" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <rect x="146" y="54" width="28" height="6" rx="3" fill="#c84a05"/>
+                    <rect x="196" y="108" width="28" height="6" rx="3" fill="#1a4ba0"/>
+                  </svg>
+                </div>
+                <h2>Atur posisi kursi setiap penumpang</h2>
+                <p>Pilih kursi dekat jendela atau lorong langsung dari denah gerbong secara sinkron untuk semua penumpang.</p>
+              </article>
+
+              <article class="onboard-slide">
+                <div class="onboard-art">
+                  <svg viewBox="0 0 320 220" width="100%" height="220" fill="none" aria-hidden="true">
+                    <rect x="14" y="16" width="292" height="188" rx="24" fill="#eef3fc"/>
+                    <rect x="64" y="42" width="192" height="136" rx="18" fill="#ffffff" stroke="#d5deec" stroke-width="1.5"/>
+                    <path d="M64 60C64 50.0589 72.0589 42 82 42H238C247.941 42 256 50.0589 256 60V84H64V60Z" fill="#0d2149"/>
+                    <rect x="82" y="58" width="68" height="10" rx="5" fill="rgba(255,255,255,0.9)"/>
+                    <rect x="200" y="56" width="38" height="14" rx="7" fill="#15803d"/>
+                    <circle cx="64" cy="118" r="9" fill="#eef3fc"/>
+                    <circle cx="256" cy="118" r="9" fill="#eef3fc"/>
+                    <path d="M82 118H238" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="5 5"/>
+                    <rect x="82" y="96" width="44" height="12" rx="4" fill="#0d2149"/>
+                    <rect x="194" y="96" width="44" height="12" rx="4" fill="#e85d04"/>
+                    <rect x="82" y="132" width="34" height="34" rx="4" fill="#0d2149"/>
+                    <rect x="88" y="138" width="22" height="22" rx="2" fill="#ffffff"/>
+                    <rect x="93" y="143" width="12" height="12" fill="#0d2149"/>
+                    <rect x="132" y="136" width="106" height="8" rx="4" fill="#cbd5e1"/>
+                    <rect x="132" y="152" width="76" height="8" rx="4" fill="#e2e8f0"/>
+                  </svg>
+                </div>
+                <h2>Bayar praktis dan E-Ticket terbit instan</h2>
+                <p>Dukungan GoPay, ShopeePay, QRIS, serta Virtual Account BCA, Mandiri, BRI, dan BNI dengan boarding pass QR.</p>
+              </article>
+            </div>
+          </div>
+
+          <div class="onboard-footer">
+            <div id="onboard-dots" class="onboard-dots" role="tablist" aria-label="Slide pengenalan"></div>
+            <button id="btn-onboard-next" type="button" class="btn btn-primary btn-block">Lanjut</button>
+          </div>
+        </section>
+
+        <!-- 3. Login -->
+        <section id="view-login" class="screen hidden">
+          <div class="auth-hero">
+            <div class="inline-brand light">
+              <svg viewBox="0 0 28 28" width="22" height="22" fill="none" aria-hidden="true">
+                <path d="M3 20L11 7H17.5L9.5 20H3Z" fill="#e85d04"/>
+                <path d="M12.5 20L19 9.5H24.5L18 20H12.5Z" fill="#ffffff"/>
+              </svg>
+              <span>Access by KAI</span>
+            </div>
+            <h1>Masuk ke akun Anda</h1>
+            <p>Kelola pemesanan tiket, Railpoin, dan boarding pass perjalanan dari satu aplikasi.</p>
+          </div>
+
+          <form id="login-form" class="page-pad auth-body" novalidate>
+            <div class="form-group">
+              <div class="label-row">
+                <label for="login-identifier">Email atau nomor HP</label>
+                <button id="btn-fill-login-demo" type="button" class="inline-action-btn">Pakai akun demo</button>
+              </div>
+              <input id="login-identifier" type="text" autocomplete="username" placeholder="citra@email.com atau 081234567890" value="081234567890" />
+              <p id="login-identifier-err" class="field-error hidden"></p>
+            </div>
+
+            <div class="form-group">
+              <label for="login-password">Kata sandi</label>
+              <div class="input-with-btn">
+                <input id="login-password" type="password" autocomplete="current-password" placeholder="Masukkan kata sandi" value="123456" />
+                <button id="btn-toggle-pw" type="button" class="input-icon-btn" aria-label="Tampilkan kata sandi"></button>
+              </div>
+              <p id="login-password-err" class="field-error hidden"></p>
+            </div>
+
+            <div class="auth-meta-row">
+              <label class="custom-check compact">
+                <input id="login-remember" type="checkbox" checked />
+                <span class="check-box" aria-hidden="true"></span>
+                <span>Ingat sesi masuk</span>
+              </label>
+              <button type="button" class="text-btn small-btn" data-toast="Gunakan tombol Pakai akun demo untuk masuk">Lupa sandi?</button>
+            </div>
+
+            <button id="btn-login" type="submit" class="btn btn-primary btn-block">Masuk</button>
+
+            <div class="auth-divider"><span>atau</span></div>
+            <button type="button" class="btn btn-outline btn-block" data-toast="Pendaftaran akun baru otomatis aktif saat verifikasi OTP">Daftar akun baru</button>
+
+            <p class="auth-footnote">Verifikasi OTP berjalan secara simulasi pada mode prototipe ini.</p>
+          </form>
+        </section>
+
+        <!-- 4. Verifikasi OTP -->
+        <section id="view-otp" class="screen hidden">
+          <header class="topbar">
+            <button type="button" class="icon-btn" data-back="view-login" aria-label="Kembali ke halaman masuk"></button>
+            <h3>Verifikasi akun</h3>
+            <span class="topbar-spacer"></span>
+          </header>
+
+          <div class="page-pad otp-page">
+            <div class="otp-shield-wrap" aria-hidden="true">
+              <span data-icon="shield"></span>
+            </div>
+            <h2 class="content-title center-text">Masukkan kode verifikasi</h2>
+            <p class="body-muted center-text otp-desc">
+              6 digit kode keamanan dikirim ke <strong id="otp-target" class="tabular">-</strong>
+            </p>
+
+            <div class="segment compact-seg" id="otp-channel-toggle" role="group" aria-label="Kanal OTP">
+              <button type="button" class="seg-btn active" data-channel="WhatsApp" aria-pressed="true">WhatsApp</button>
+              <button type="button" class="seg-btn" data-channel="SMS" aria-pressed="false">SMS</button>
+            </div>
+
+            <div class="demo-otp-bar">
+              <div>
+                <div class="meta-text">Kode simulasi</div>
+                <strong id="otp-demo-code" class="tabular otp-demo-num">------</strong>
+              </div>
+              <button id="btn-autofill-otp" type="button" class="btn-soft">Isi otomatis</button>
+            </div>
+
+            <div id="otp-boxes" class="otp-boxes" role="group" aria-label="Input 6 digit OTP">
+              <input type="text" inputmode="numeric" maxlength="1" size="1" autocomplete="one-time-code" aria-label="Digit 1" />
+              <input type="text" inputmode="numeric" maxlength="1" size="1" aria-label="Digit 2" />
+              <input type="text" inputmode="numeric" maxlength="1" size="1" aria-label="Digit 3" />
+              <span class="otp-sep" aria-hidden="true"></span>
+              <input type="text" inputmode="numeric" maxlength="1" size="1" aria-label="Digit 4" />
+              <input type="text" inputmode="numeric" maxlength="1" size="1" aria-label="Digit 5" />
+              <input type="text" inputmode="numeric" maxlength="1" size="1" aria-label="Digit 6" />
+            </div>
+            <p id="otp-err" class="field-error center-text hidden"></p>
+
+            <button id="btn-verify-otp" type="button" class="btn btn-primary btn-block">Verifikasi &amp; masuk</button>
+
+            <div class="otp-resend-panel">
+              <button id="btn-resend-otp" type="button" class="text-btn" disabled>
+                Kirim ulang kode (<span id="otp-timer" class="tabular">00:30</span>)
+              </button>
+              <div class="otp-progress" aria-hidden="true">
+                <span id="otp-progress-fill" class="otp-progress-fill"></span>
+              </div>
+            </div>
+
+            <p class="auth-footnote">Jangan bagikan kode OTP kepada siapa pun. Anda dapat menempelkan 6 digit sekaligus ke salah satu kotak.</p>
+          </div>
+        </section>
+
+        <!-- 5. Beranda -->
+        <section id="view-home" class="screen hidden">
+          <div class="home-header">
+            <svg class="home-header-lines" viewBox="0 0 400 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+              <path d="M-20 190 C110 140, 260 70, 420 14" stroke="rgba(255,255,255,0.08)" stroke-width="1.5" fill="none"/>
+              <path d="M35 235 C175 168, 290 100, 420 55" stroke="rgba(232,93,4,0.3)" stroke-width="1.5" fill="none"/>
+            </svg>
+            <div class="home-top-row">
+              <div>
+                <p class="home-greet-sub">Selamat datang</p>
+                <h1 id="home-greeting" class="home-greet-name">Halo, Citra</h1>
+              </div>
+              <div class="home-top-actions">
+                <button id="btn-open-notif" type="button" class="icon-btn-glass" aria-label="Notifikasi">
+                  <span data-icon="bell"></span>
+                  <span id="notif-dot" class="notif-dot" aria-hidden="true"></span>
+                </button>
+                <button type="button" class="avatar-btn" data-nav="view-account" aria-label="Buka akun saya">
+                  <span id="home-avatar">CA</span>
+                </button>
+              </div>
+            </div>
+
+            <button id="home-railpoin-btn" type="button" class="railpoin-strip">
+              <span class="railpoin-left">
+                <span class="railpoin-icon" aria-hidden="true" data-icon="award"></span>
+                <span>
+                  <strong class="tabular">2.450 Railpoin</strong>
+                  <small>Member Reguler</small>
+                </span>
+              </span>
+              <span class="railpoin-cta">Detail <span aria-hidden="true" data-icon="chevronRight"></span></span>
+            </button>
+          </div>
+
+          <div class="home-float-wrap">
+            <button id="btn-quick-search" type="button" class="quick-search-card">
+              <span class="quick-search-icon" aria-hidden="true" data-icon="search"></span>
+              <span class="quick-search-copy">
+                <strong>Cari jadwal kereta</strong>
+                <span id="quick-route-label" class="meta-text">Gambir ke Malang · 23 Des · 1 pnp</span>
+              </span>
+              <span class="quick-search-arrow" aria-hidden="true" data-icon="chevronRight"></span>
+            </button>
+          </div>
+
+          <div class="page-pad home-sections">
+            <h2 class="section-heading">Layanan</h2>
+            <div class="service-hub">
+              <button id="btn-cat-antarkota" type="button" class="hub-item">
+                <span class="hub-icon navy" aria-hidden="true" data-icon="trainExpress"></span>
+                <span>Antar Kota</span>
+              </button>
+              <button id="btn-cat-lokal" type="button" class="hub-item">
+                <span class="hub-icon blue" aria-hidden="true" data-icon="trainLocal"></span>
+                <span>Lokal</span>
+              </button>
+              <button id="btn-svc-airport" type="button" class="hub-item">
+                <span class="hub-icon slate" aria-hidden="true" data-icon="plane"></span>
+                <span>Bandara</span>
+              </button>
+              <button id="btn-svc-check" type="button" class="hub-item">
+                <span class="hub-icon orange" aria-hidden="true" data-icon="qrScan"></span>
+                <span>Cek Kode</span>
+              </button>
+              <button id="btn-svc-reschedule" type="button" class="hub-item">
+                <span class="hub-icon green" aria-hidden="true" data-icon="calendarClock"></span>
+                <span>Ubah Jadwal</span>
+              </button>
+              <button id="btn-svc-fare" type="button" class="hub-item">
+                <span class="hub-icon navy" aria-hidden="true" data-icon="wallet"></span>
+                <span>Info Tarif</span>
+              </button>
+            </div>
+
+            <div class="section-head-row">
+              <h2 class="section-heading">Info &amp; penawaran</h2>
+            </div>
+            <div id="promo-strip" class="promo-strip"></div>
+
+            <h2 class="section-heading">Rute populer</h2>
+            <div id="popular-routes" class="popular-strip"></div>
+
+            <div class="section-head-row">
+              <h2 class="section-heading">Pesanan terakhir</h2>
+              <button type="button" class="text-btn small-btn" data-nav="view-orders">Lihat semua</button>
+            </div>
+            <div id="home-recent-order"></div>
+          </div>
+        </section>
+
+        <!-- 6. Form Pencarian Tiket -->
+        <section id="view-search" class="screen hidden">
+          <header class="topbar">
+            <button type="button" class="icon-btn" data-back="view-home" aria-label="Kembali ke beranda"></button>
+            <h3 id="search-category-badge">Kereta Antar Kota</h3>
+            <span class="topbar-spacer"></span>
+          </header>
+
+          <div class="page-pad">
+            <div class="segment" role="group" aria-label="Tipe perjalanan">
+              <button id="trip-oneway" type="button" class="seg-btn active" aria-pressed="true">Sekali jalan</button>
+              <button id="trip-round" type="button" class="seg-btn" aria-pressed="false">Pulang pergi</button>
+            </div>
+            <p id="pp-note" class="inline-note hidden">Mode pulang pergi aktif. Tahap demo memproses tiket keberangkatan terlebih dahulu.</p>
+
+            <div class="surface-card route-form-card">
+              <div class="route-timeline-wrap">
+                <div class="route-track" aria-hidden="true">
+                  <span class="node-origin"></span>
+                  <span class="node-line"></span>
+                  <span class="node-dest"></span>
+                </div>
+                <div class="route-fields">
+                  <button id="field-origin" type="button" class="picker-row">
+                    <span class="picker-label">Stasiun asal</span>
+                    <strong class="picker-val">
+                      <span id="val-origin-name">Gambir</span>
+                      <span id="val-origin-code" class="code-text">GMR</span>
+                    </strong>
+                  </button>
+                  <div class="route-sep"></div>
+                  <button id="field-destination" type="button" class="picker-row">
+                    <span class="picker-label">Stasiun tujuan</span>
+                    <strong class="picker-val">
+                      <span id="val-destination-name">Malang</span>
+                      <span id="val-destination-code" class="code-text">ML</span>
+                    </strong>
+                  </button>
+                </div>
+                <button id="btn-swap-stations" type="button" class="swap-btn" aria-label="Tukar stasiun asal dan tujuan">
+                  <span data-icon="swap"></span>
+                </button>
+              </div>
+
+              <div class="hairline"></div>
+
+              <div class="quick-dates" id="quick-date-row" role="group" aria-label="Pilih tanggal cepat"></div>
+
+              <div class="two-col-picker">
+                <button id="field-date" type="button" class="picker-row compact">
+                  <span class="picker-label">Tanggal berangkat</span>
+                  <strong id="val-date" class="tabular">23 Des 2026</strong>
+                </button>
+                <button id="field-passengers-btn" type="button" class="picker-row compact">
+                  <span class="picker-label">Penumpang</span>
+                  <strong id="val-passengers" class="tabular">1 orang</strong>
+                </button>
+              </div>
+
+              <div class="hairline"></div>
+
+              <button id="field-class" type="button" class="picker-row compact with-arrow">
+                <span>
+                  <span class="picker-label">Kelas kereta</span>
+                  <strong id="val-class">Eksekutif</strong>
+                </span>
+                <span class="row-arrow" aria-hidden="true" data-icon="chevronRight"></span>
+              </button>
+            </div>
+
+            <button id="btn-search-trains" type="button" class="btn btn-accent btn-block">Cari jadwal kereta</button>
+
+            <div id="recent-searches-wrap" class="recent-wrap hidden">
+              <h2 class="section-heading">Pencarian terakhir</h2>
+              <div id="recent-searches-list" class="recent-list"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 7. Pilih Stasiun Keberangkatan -->
+        <section id="view-origin" class="screen hidden">
+          <header class="topbar">
+            <button type="button" class="icon-btn" data-back="view-search" aria-label="Kembali ke pencarian"></button>
+            <h3>Stasiun asal</h3>
+            <span class="topbar-spacer"></span>
+          </header>
+          <div class="page-pad">
+            <div class="search-field">
+              <span class="search-field-icon" aria-hidden="true" data-icon="search"></span>
+              <input id="search-origin-input" type="text" placeholder="Cari nama stasiun, kode, atau kota" />
+              <button id="clear-origin-input" type="button" class="input-clear hidden" aria-label="Hapus kata kunci"></button>
+            </div>
+            <div id="list-origin" class="clean-list"></div>
+          </div>
+        </section>
+
+        <!-- 8. Pilih Stasiun Tujuan -->
+        <section id="view-destination" class="screen hidden">
+          <header class="topbar">
+            <button type="button" class="icon-btn" data-back="view-search" aria-label="Kembali ke pencarian"></button>
+            <h3>Stasiun tujuan</h3>
+            <span class="topbar-spacer"></span>
+          </header>
+          <div class="page-pad">
+            <div class="search-field">
+              <span class="search-field-icon" aria-hidden="true" data-icon="search"></span>
+              <input id="search-destination-input" type="text" placeholder="Cari nama stasiun, kode, atau kota" />
+              <button id="clear-destination-input" type="button" class="input-clear hidden" aria-label="Hapus kata kunci"></button>
+            </div>
+            <div id="list-destination" class="clean-list"></div>
+          </div>
+        </section>
+
+        <!-- 9. Pilih Tanggal & Penumpang -->
+        <section id="view-date" class="screen hidden">
+          <header class="topbar">
+            <button type="button" class="icon-btn" data-back="view-search" aria-label="Kembali ke pencarian"></button>
+            <h3>Tanggal &amp; penumpang</h3>
+            <span class="topbar-spacer"></span>
+          </header>
+          <div class="screen-body page-pad">
+            <div class="selected-date-strip">
+              <span class="meta-text">Tanggal berangkat</span>
+              <strong id="cal-selected-label" class="tabular">Rab, 23 Des 2026</strong>
+            </div>
+
+            <div class="surface-card cal-card">
+              <div class="cal-header">
+                <button id="cal-prev" type="button" class="icon-btn subtle" aria-label="Bulan sebelumnya"></button>
+                <strong id="cal-month-label">Desember 2026</strong>
+                <button id="cal-next" type="button" class="icon-btn subtle" aria-label="Bulan berikutnya"></button>
+              </div>
+              <div class="cal-weekdays" aria-hidden="true">
+                <span>Min</span><span>Sen</span><span>Sel</span><span>Rab</span><span>Kam</span><span>Jum</span><span>Sab</span>
+              </div>
+              <div id="cal-grid" class="cal-grid"></div>
+            </div>
+
+            <div class="surface-card pax-group-card">
+              <div class="pax-card">
+                <div>
+                  <strong>Dewasa &amp; anak</strong>
+                  <div class="meta-text">Usia 3 tahun ke atas (1 kursi)</div>
+                </div>
+                <div class="stepper">
+                  <button id="pax-minus" type="button" class="step-btn" aria-label="Kurangi penumpang"></button>
+                  <strong id="pax-count" class="tabular">1</strong>
+                  <button id="pax-plus" type="button" class="step-btn" aria-label="Tambah penumpang"></button>
+                </div>
+              </div>
+              <div class="hairline"></div>
+              <div class="pax-card">
+                <div>
+                  <strong>Bayi</strong>
+                  <div class="meta-text">Di bawah 3 tahun (tanpa kursi)</div>
+                </div>
+                <div class="stepper">
+                  <button id="inf-minus" type="button" class="step-btn" aria-label="Kurangi bayi"></button>
+                  <strong id="inf-count" class="tabular">0</strong>
+                  <button id="inf-plus" type="button" class="step-btn" aria-label="Tambah bayi"></button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="sticky-cta">
+            <button id="btn-confirm-date" type="button" class="btn btn-primary btn-block">Simpan pilihan</button>
+          </div>
+        </section>
+
+        <!-- 10. Pilih Kelas -->
+        <section id="view-class" class="screen hidden">
+          <header class="topbar">
+            <button type="button" class="icon-btn" data-back="view-search" aria-label="Kembali ke pencarian"></button>
+            <h3>Pilih kelas kereta</h3>
+            <span class="topbar-spacer"></span>
+          </header>
+          <div class="screen-body page-pad">
+            <div id="class-options" class="option-stack"></div>
+          </div>
+          <div class="sticky-cta">
+            <button id="btn-confirm-class" type="button" class="btn btn-primary btn-block">Terapkan kelas</button>
+          </div>
+        </section>
+
+        <!-- 11. Hasil Pencarian -->
+        <section id="view-results" class="screen hidden">
+          <header class="topbar topbar-route">
+            <button type="button" class="icon-btn" data-back="view-search" aria-label="Kembali ke pencarian"></button>
+            <div class="topbar-route-info">
+              <h3 id="results-route-title">GMR → ML</h3>
+              <p id="results-subtitle" class="tabular">23 Des 2026 · 1 pnp</p>
+            </div>
+            <button id="btn-edit-search" type="button" class="text-btn small-btn">Ubah</button>
+          </header>
+
+          <div id="results-date-strip" class="date-strip" role="tablist" aria-label="Pilih tanggal cepat"></div>
+
+          <div class="filter-toolbar">
+            <div class="sort-bar" id="results-sort" role="tablist" aria-label="Urutkan jadwal">
+              <button type="button" class="sort-tab active" data-sort="earliest" role="tab" aria-selected="true">Terawal</button>
+              <button type="button" class="sort-tab" data-sort="cheapest" role="tab" aria-selected="false">Termurah</button>
+              <button type="button" class="sort-tab" data-sort="fastest" role="tab" aria-selected="false">Tercepat</button>
+            </div>
+            <div id="results-class-filter" class="class-filter-row" role="group" aria-label="Filter kelas"></div>
+          </div>
+
+          <div class="page-pad">
+            <div id="results-list" class="schedule-stack"></div>
+          </div>
+        </section>
+
+        <!-- 12. Detail Kereta -->
+        <section id="view-detail" class="screen hidden">
+          <header class="topbar">
+            <button type="button" class="icon-btn" data-back="view-results" aria-label="Kembali ke hasil pencarian"></button>
+            <h3>Detail perjalanan</h3>
+            <span class="topbar-spacer"></span>
+          </header>
+          <div class="sort-bar detail-tabs" id="detail-tabs" role="tablist" aria-label="Informasi kereta">
+            <button type="button" class="sort-tab active" data-tab="trip" role="tab" aria-selected="true">Perjalanan</button>
+            <button type="button" class="sort-tab" data-tab="perks" role="tab" aria-selected="false">Fasilitas</button>
+            <button type="button" class="sort-tab" data-tab="policy" role="tab" aria-selected="false">Ketentuan</button>
+          </div>
+          <div class="screen-body page-pad">
+            <div id="detail-content"></div>
+          </div>
+          <div class="sticky-cta split">
+            <div class="cta-price">
+              <span id="detail-price-meta" class="meta-text">Subtotal (1 orang)</span>
+              <strong id="detail-price-total" class="tabular">Rp 0</strong>
+            </div>
+            <button id="btn-book-now" type="button" class="btn btn-accent">Pesan sekarang</button>
+          </div>
+        </section>
+
+        <!-- 13. Data Penumpang -->
+        <section id="view-passenger" class="screen hidden">
+          <header class="topbar">
+            <button type="button" class="icon-btn" data-back="view-detail" aria-label="Kembali ke detail kereta"></button>
+            <h3>Data penumpang</h3>
+            <span class="topbar-spacer"></span>
+          </header>
+          <div class="step-bar" data-step="1" aria-label="Langkah 1 dari 4"></div>
+
+          <div class="screen-body page-pad">
+            <div class="section-head-row compact-top">
+              <h2 class="section-heading">Identitas penumpang</h2>
+              <button id="btn-fill-account" type="button" class="text-btn small-btn">Pakai data akun</button>
+            </div>
+
+            <div id="passenger-forms"></div>
+            <div id="infant-note-box" class="inline-note hidden"></div>
+
+            <p class="helper-note">Pastikan nama dan NIK sesuai identitas asli yang dibawa saat boarding di stasiun.</p>
+          </div>
+          <div class="sticky-cta">
+            <button id="btn-save-passenger" type="button" class="btn btn-primary btn-block">Simpan &amp; pilih kursi</button>
+          </div>
+        </section>
+
+        <!-- 14. Pilih Kursi -->
+        <section id="view-seats" class="screen hidden">
+          <header class="topbar">
+            <button type="button" class="icon-btn" data-back="view-passenger" aria-label="Kembali ke data penumpang"></button>
+            <h3>Pilih kursi</h3>
+            <span class="topbar-spacer"></span>
+          </header>
+          <div class="step-bar" data-step="2" aria-label="Langkah 2 dari 4"></div>
+
+          <div class="screen-body page-pad">
+            <div class="seat-top-meta">
+              <strong id="seat-car-label">Gerbong Eksekutif 1</strong>
+              <p id="seat-subtitle" class="meta-text"></p>
+            </div>
+
+            <div id="seat-pax-tabs" class="seat-pax-strip" role="tablist" aria-label="Pilih penumpang"></div>
+
+            <div class="seat-legend" aria-label="Keterangan kursi">
+              <span><i class="legend-seat avail"></i> Tersedia</span>
+              <span><i class="legend-seat picked"></i> Dipilih</span>
+              <span><i class="legend-seat taken"></i> Terisi</span>
+            </div>
+
+            <div class="carriage-shell">
+              <div class="carriage-end-marker">
+                <span data-icon="arrowUp"></span>
+                <span>Arah laju kereta</span>
+              </div>
+              <div class="seat-window-row" aria-hidden="true">
+                <span>Jendela</span>
+                <span>Lorong</span>
+                <span>Jendela</span>
+              </div>
+              <div class="seat-col-headers" aria-hidden="true">
+                <span>A</span><span>B</span><span></span><span>C</span><span>D</span>
+              </div>
+              <div id="seat-grid" class="seat-grid"></div>
+              <div class="carriage-rear">Pintu keluar &amp; fasilitas</div>
+            </div>
+          </div>
+
+          <div class="sticky-cta split">
+            <div class="cta-price">
+              <span id="seat-progress-meta" class="meta-text tabular">Kursi (0/1)</span>
+              <strong id="seat-selected-label" class="tabular">Belum dipilih</strong>
+            </div>
+            <button id="btn-confirm-seats" type="button" class="btn btn-primary">Konfirmasi</button>
+          </div>
+        </section>
+
+        <!-- 15. Ringkasan Pemesanan -->
+        <section id="view-summary" class="screen hidden">
+          <header class="topbar">
+            <button type="button" class="icon-btn" data-back="view-seats" aria-label="Kembali ke pilih kursi"></button>
+            <h3>Ringkasan pemesanan</h3>
+            <span class="topbar-spacer"></span>
+          </header>
+          <div class="step-bar" data-step="3" aria-label="Langkah 3 dari 4"></div>
+
+          <div class="screen-body page-pad">
+            <div id="summary-card"></div>
+          </div>
+          <div class="sticky-cta split">
+            <div class="cta-price">
+              <span class="meta-text">Total bayar</span>
+              <strong id="summary-total-bar" class="tabular">Rp 0</strong>
+            </div>
+            <button id="btn-to-confirm" type="button" class="btn btn-primary">Lanjutkan</button>
+          </div>
+        </section>
+
+        <!-- 16. Konfirmasi Pemesanan -->
+        <section id="view-confirm" class="screen hidden">
+          <header class="topbar">
+            <button type="button" class="icon-btn" data-back="view-summary" aria-label="Kembali ke ringkasan"></button>
+            <h3>Konfirmasi pesanan</h3>
+            <span class="topbar-spacer"></span>
+          </header>
+          <div class="step-bar" data-step="3" aria-label="Langkah 3 dari 4"></div>
+
+          <div class="screen-body page-pad">
+            <div id="confirm-card"></div>
+
+            <div class="surface-card terms-card">
+              <label class="custom-check">
+                <input id="agree-terms" type="checkbox" />
+                <span class="check-box" aria-hidden="true"></span>
+                <span>Saya menyatakan data penumpang sudah benar dan menyetujui syarat ketentuan perjalanan.</span>
+              </label>
+              <p id="agree-err" class="field-error hidden"></p>
+              <details class="terms-details">
+                <summary>Ringkasan ketentuan tiket</summary>
+                <ul>
+                  <li>Batas waktu pembayaran adalah 24 jam sejak pesanan dibuat.</li>
+                  <li>Boarding dibuka 60 menit sebelum jadwal keberangkatan.</li>
+                  <li>Pada mode simulasi ini tidak ada penarikan dana sungguhan.</li>
+                </ul>
+              </details>
+            </div>
+          </div>
+
+          <div class="sticky-cta split">
+            <div class="cta-price">
+              <span class="meta-text">Total tagihan</span>
+              <strong id="confirm-total-bar" class="tabular">Rp 0</strong>
+            </div>
+            <button id="btn-create-order" type="button" class="btn btn-accent">Setuju &amp; bayar</button>
+          </div>
+        </section>
+
+        <!-- 17. Pilih Metode Pembayaran -->
+        <section id="view-payment" class="screen hidden">
+          <header class="topbar">
+            <button type="button" class="icon-btn" data-back="view-orders" aria-label="Kembali ke pesanan"></button>
+            <h3>Metode pembayaran</h3>
+            <span class="topbar-spacer"></span>
+          </header>
+          <div class="step-bar" data-step="4" aria-label="Langkah 4 dari 4"></div>
+
+          <div class="screen-body page-pad">
+            <div class="total-banner">
+              <span>Total tagihan</span>
+              <strong id="payment-total" class="tabular">Rp 0</strong>
+            </div>
+
+            <h2 class="section-heading">E-Wallet &amp; QRIS</h2>
+            <div id="payment-ewallet" class="option-stack"></div>
+
+            <h2 class="section-heading">Transfer bank</h2>
+            <div id="payment-bank" class="option-stack"></div>
+            <div id="va-bank-picker" class="va-bank-grid hidden" role="group" aria-label="Pilih bank Virtual Account"></div>
+          </div>
+
+          <div class="sticky-cta">
+            <button id="btn-pay-now" type="button" class="btn btn-accent btn-block">Lanjutkan pembayaran</button>
+          </div>
+        </section>
+
+        <!-- 18. Instruksi Pembayaran -->
+        <section id="view-instruction" class="screen hidden">
+          <header class="topbar">
+            <button type="button" class="icon-btn" data-back="view-payment" aria-label="Ubah metode pembayaran"></button>
+            <h3>Instruksi pembayaran</h3>
+            <span class="topbar-spacer"></span>
+          </header>
+
+          <div class="countdown-banner">
+            <div class="countdown-row">
+              <span>Selesaikan pembayaran dalam</span>
+              <strong id="inst-countdown" class="tabular">23:59:59</strong>
+            </div>
+            <div class="countdown-track" aria-hidden="true">
+              <span id="inst-progress-fill" class="countdown-fill"></span>
+            </div>
+          </div>
+
+          <div class="screen-body page-pad">
+            <div id="instruction-card"></div>
+          </div>
+
+          <div class="sticky-cta">
+            <button id="btn-confirm-paid" type="button" class="btn btn-primary btn-block">Saya sudah bayar (simulasi)</button>
+          </div>
+        </section>
+
+        <!-- 19. Pembayaran Berhasil -->
+        <section id="view-success" class="screen success-screen hidden">
+          <div class="success-wrap">
+            <div class="success-ring" aria-hidden="true">
+              <svg viewBox="0 0 56 56" width="56" height="56" fill="none">
+                <circle cx="28" cy="28" r="24" stroke="#15803d" stroke-width="2.5" stroke-opacity="0.22"/>
+                <path class="success-check-path" d="M18 29L25 36L39 21" stroke="#15803d" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <h1>Pembayaran berhasil</h1>
+            <p class="body-muted">E-Ticket telah diterbitkan dan tersimpan aman di menu Pesanan.</p>
+
+            <div class="surface-card receipt-mini">
+              <div class="kv-row"><span>Nomor pesanan</span><strong id="success-order-id" class="tabular">-</strong></div>
+              <div class="kv-row"><span>Metode bayar</span><strong id="success-method">-</strong></div>
+              <div class="hairline"></div>
+              <div class="kv-row total"><span>Total dibayar</span><strong id="success-total" class="tabular">Rp 0</strong></div>
+            </div>
+
+            <div class="stack-actions">
+              <button id="btn-view-ticket" type="button" class="btn btn-primary btn-block">Lihat E-Ticket</button>
+              <button id="btn-success-home" type="button" class="btn btn-outline btn-block">Kembali ke beranda</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- 20. E-Ticket -->
+        <section id="view-ticket" class="screen hidden">
+          <header class="topbar no-print">
+            <button type="button" class="icon-btn" data-back="view-orders" aria-label="Kembali ke pesanan"></button>
+            <h3>E-Ticket</h3>
+            <span class="topbar-spacer"></span>
+          </header>
+
+          <div class="page-pad ticket-page">
+            <div id="ticket-card" class="boarding-pass"></div>
+            <div class="stack-actions no-print">
+              <button id="btn-print-ticket" type="button" class="btn btn-primary btn-block">Simpan atau cetak tiket</button>
+              <button id="btn-ticket-home" type="button" class="btn btn-outline btn-block">Kembali ke beranda</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Tab: Pesanan -->
+        <section id="view-orders" class="screen hidden">
+          <header class="topbar">
+            <span class="topbar-spacer"></span>
+            <h3>Pesanan saya</h3>
+            <span class="topbar-spacer"></span>
+          </header>
+          <div class="orders-toolbar">
+            <div class="search-field compact-search">
+              <span class="search-field-icon" aria-hidden="true" data-icon="search"></span>
+              <input id="orders-search-input" type="text" placeholder="Cari kode pesanan, kereta, atau stasiun" />
+            </div>
+            <div class="sort-bar" id="orders-filter" role="tablist" aria-label="Filter pesanan">
+              <button type="button" class="sort-tab active" data-filter="ALL" role="tab" aria-selected="true">Semua</button>
+              <button type="button" class="sort-tab" data-filter="PAID" role="tab" aria-selected="false">Lunas</button>
+              <button type="button" class="sort-tab" data-filter="PENDING" role="tab" aria-selected="false">Menunggu</button>
+            </div>
+          </div>
+          <div class="page-pad">
+            <div id="orders-list" class="schedule-stack"></div>
+          </div>
+        </section>
+
+        <!-- Tab: Akun -->
+        <section id="view-account" class="screen hidden">
+          <header class="topbar">
+            <span class="topbar-spacer"></span>
+            <h3>Akun saya</h3>
+            <span class="topbar-spacer"></span>
+          </header>
+          <div class="page-pad">
+            <div id="account-card"></div>
+            <div class="surface-card account-menu">
+              <button id="btn-acc-pax" type="button" class="menu-row">
+                <span class="menu-row-left">
+                  <span aria-hidden="true" data-icon="users"></span>
+                  <span>Daftar penumpang tersimpan</span>
+                </span>
+                <span aria-hidden="true" data-icon="chevronRight"></span>
+              </button>
+              <div class="hairline"></div>
+              <button id="btn-acc-check" type="button" class="menu-row">
+                <span class="menu-row-left">
+                  <span aria-hidden="true" data-icon="qrScan"></span>
+                  <span>Cek kode booking</span>
+                </span>
+                <span aria-hidden="true" data-icon="chevronRight"></span>
+              </button>
+              <div class="hairline"></div>
+              <button id="btn-acc-faq" type="button" class="menu-row">
+                <span class="menu-row-left">
+                  <span aria-hidden="true" data-icon="help"></span>
+                  <span>Pusat bantuan</span>
+                </span>
+                <span aria-hidden="true" data-icon="chevronRight"></span>
+              </button>
+              <div class="hairline"></div>
+              <button id="btn-account-reset" type="button" class="menu-row">
+                <span class="menu-row-left">
+                  <span aria-hidden="true" data-icon="refresh"></span>
+                  <span>Reset sesi demo</span>
+                </span>
+                <span aria-hidden="true" data-icon="chevronRight"></span>
+              </button>
+              <div class="hairline"></div>
+              <button id="btn-logout" type="button" class="menu-row danger">
+                <span class="menu-row-left">
+                  <span aria-hidden="true" data-icon="logout"></span>
+                  <span>Keluar dari akun</span>
+                </span>
+                <span aria-hidden="true" data-icon="chevronRight"></span>
+              </button>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- Bottom Navigation -->
+      <nav id="bottom-nav" class="bottom-nav hidden no-print" aria-label="Menu utama">
+        <button type="button" class="nav-item" data-nav="view-home">
+          <span class="nav-icon" aria-hidden="true" data-icon="homeTrain"></span>
+          <span>Kereta</span>
+        </button>
+        <button type="button" class="nav-item" data-nav="view-orders">
+          <span class="nav-icon" aria-hidden="true" data-icon="ticket"></span>
+          <span>Pesanan</span>
+        </button>
+        <button type="button" class="nav-item" data-nav="view-account">
+          <span class="nav-icon" aria-hidden="true" data-icon="user"></span>
+          <span>Akun</span>
+        </button>
+      </nav>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
